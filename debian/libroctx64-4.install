@@ -1,0 +1,2 @@
+usr/lib/*/libroctx64.so.*
+debian/bin/bug/libroctx64-4 usr/share/bug

@@ -1,0 +1,105 @@
+From: Cordell Bloor <cgmb@slerp.xyz>
+Date: Thu, 7 Nov 2024 01:14:30 -0700
+Subject: optional roctracer64
+
+Add an option so that we can disable in the rules file. This is
+hopefully a way of doing it that upstream might accept as a patch.
+
+Forwarded: No
+---
+ CMakeLists.txt     |  6 +++++-
+ src/CMakeLists.txt | 28 +++++++++++++++++-----------
+ 2 files changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb783a8..9cec6de 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -56,6 +56,8 @@ if(NOT DEFINED LIBRARY_TYPE)
+   set(LIBRARY_TYPE SHARED)
+ endif()
+ 
++option(BUILD_ROCTRACER64 "Build the roctracer64 library" ON)
++
+ ## Build libraries
+ add_subdirectory(src)
+ 
+@@ -65,7 +67,9 @@ if(FALSE)
+ endif()
+ 
+ ## Build Plugins
+-add_subdirectory(plugin)
++if(BUILD_ROCTRACER64)
++  add_subdirectory(plugin)
++endif()
+ 
+ if(${LIBRARY_TYPE} STREQUAL SHARED)
+ 
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 8714e11..c0d2d9f 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -31,6 +31,7 @@ if(DEBUG_TRACE)
+   add_compile_definitions(DEBUG_TRACE_ON=1)
+ endif()
+ 
++if(BUILD_ROCTRACER64)
+ find_package(Python3 COMPONENTS Interpreter REQUIRED)
+ 
+ execute_process(COMMAND ${Python3_EXECUTABLE} -c "import CppHeaderParser"
+@@ -91,17 +92,20 @@ add_custom_command(
+   DEPENDS ${PROJECT_SOURCE_DIR}/script/gen_ostream_ops.py "${HIP_RUNTIME_API_H}"
+   COMMENT "Generating hip_ostream_ops.h..."
+   COMMAND_EXPAND_LISTS)
++endif()
+ 
+-set(PUBLIC_HEADERS
+-  roctx.h
+-  roctracer.h
+-  roctracer_ext.h
+-  roctracer_hip.h
+-  roctracer_hcc.h
+-  roctracer_hsa.h
+-  roctracer_roctx.h
+-  roctracer_plugin.h
+-  ext/prof_protocol.h)
++set(PUBLIC_HEADERS roctx.h)
++if(BUILD_ROCTRACER64)
++  list(APPEND PUBLIC_HEADERS
++    roctracer.h
++    roctracer_ext.h
++    roctracer_hip.h
++    roctracer_hcc.h
++    roctracer_hsa.h
++    roctracer_roctx.h
++    roctracer_plugin.h
++    ext/prof_protocol.h)
++endif()
+ 
+ foreach(header ${PUBLIC_HEADERS})
+   get_filename_component(header_subdir ${header} DIRECTORY)
+@@ -110,6 +114,7 @@ foreach(header ${PUBLIC_HEADERS})
+           COMPONENT dev)
+ endforeach()
+ 
++if(BUILD_ROCTRACER64)
+ set(GENERATED_HEADERS
+   hip_ostream_ops.h
+   hsa_prof_str.h
+@@ -179,6 +184,7 @@ install(TARGETS roctracer LIBRARY
+ install(TARGETS roctracer LIBRARY
+   DESTINATION ${CMAKE_INSTALL_LIBDIR}
+   COMPONENT asan)
++endif()
+ 
+ ## Build the ROCTX library
+ file(GLOB ROCTX_SOURCES "roctx/*.cpp")
+@@ -211,7 +217,7 @@ install(TARGETS roctx LIBRARY
+   COMPONENT asan)
+ 
+ ## Build the tracer_tool library
+-if (${LIBRARY_TYPE} STREQUAL SHARED)
++if (BUILD_ROCTRACER64 AND ${LIBRARY_TYPE} STREQUAL SHARED)
+ 
+ file(GLOB TRACER_TOOL_SOURCES "tracer_tool/*.cpp")
+ add_library(roctracer_tool SHARED ${TRACER_TOOL_SOURCES})

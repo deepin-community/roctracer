@@ -1,15 +1,40 @@
-Source: template-repository
-Section: unknown
+Source: roctracer
+Section: devel
+Homepage: https://github.com/ROCm/roctracer
 Priority: optional
-Maintainer: Tsic404 <liuheng@deepin.org>
-Build-Depends: debhelper (>= 11)
-Standards-Version: 4.1.3
-Homepage: https://github.com/deepin-community/template-repository
-#Vcs-Browser: https://salsa.debian.org/debian/deepin-community-template-repository
-#Vcs-Git: https://salsa.debian.org/debian/deepin-community-template-repository.git
+Standards-Version: 4.7.2
+Vcs-Git: https://salsa.debian.org/rocm-team/roctracer.git
+Vcs-Browser: https://salsa.debian.org/rocm-team/roctracer
+Maintainer: Debian ROCm Team <debian-ai@lists.debian.org>
+Uploaders: Cordell Bloor <cgmb@debian.org>,
+           Christian Kastner <ckk@debian.org>,
+Rules-Requires-Root: no
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               libhsa-runtime-dev,
+               libamdhip64-dev,
+               python3
 
-Package: template-repository
-Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: <insert up to 60 chars description>
- <insert long description, indented with spaces>
+Package: libroctx64-4
+Section: libs
+Architecture: amd64 arm64 ppc64el
+Depends: ${misc:Depends}, ${shlibs:Depends},
+Description: ROCm library for profiler annotations - library
+ The ROC-TX library provides functions can be used to add information
+ to ROCm GPU profiler traces, thereby helping to correlate low-level
+ events (e.g. kernel launches) with the high-level functionality that
+ they implement.
+ .
+ This package provides the AMD ROCm ROC-TX library.
+
+Package: libroctx-dev
+Section: libdevel
+Architecture: amd64 arm64 ppc64el
+Depends: libroctx64-4 (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Description: ROCm library for profiler annotations - headers
+ The ROC-TX library provides functions can be used to add information
+ to ROCm GPU profiler traces, thereby helping to correlate low-level
+ events (e.g. kernel launches) with the high-level functionality that
+ they implement.
+ .
+ This package provides the AMD ROCm ROC-TX development headers.
