@@ -1,5 +1,37 @@
-template-repository (1.0-1) unstable; urgency=medium
+roctracer (6.4.1-1) unstable; urgency=medium
 
-  * Initial release
+  [ Cordell Bloor ]
+  * Upload to unstable
+  * Update d/gbp.conf to follow DEP-14
+  * d/control: remove rocm-device-libs-17 from B-D
+  * Update my email and copyright information
+  * Add prompt for rocminfo output to libroctx64-4 bug reports
 
- -- Tsic404 <liuheng@deepin.org>  Sat, 28 Jan 2023 13:46:49 +0800
+  [ Kentaro Hayashi ]
+  * Use d/watch 5
+
+  [ Igor Luppi ]
+  * d/watch: fix bug typo rocsolver -> roctracer
+
+ -- Cordell Bloor <cgmb@debian.org>  Fri, 07 Nov 2025 18:13:05 -0700
+
+roctracer (6.4.1-1~exp1) experimental; urgency=medium
+
+  * New upstream version 6.4.1
+  * d/rules: Drop -S, cmake is inferred
+  * Add myself to Uploaders
+  * Bump Standards-Version to 4.7.2 (no changes needed)
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 04 Jul 2025 12:13:27 +0200
+
+roctracer (5.7.1-1) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Cordell Bloor <cgmb@slerp.xyz>  Thu, 27 Feb 2025 16:54:07 -0700
+
+roctracer (5.7.1-1~exp1) experimental; urgency=medium
+
+  * Initial release. (Closes: #1087896)
+
+ -- Cordell Bloor <cgmb@slerp.xyz>  Wed, 20 Nov 2024 01:20:51 -0700

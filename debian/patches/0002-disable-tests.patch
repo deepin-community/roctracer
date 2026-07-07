@@ -1,0 +1,24 @@
+From: Cordell Bloor <cgmb@slerp.xyz>
+Date: Thu, 7 Nov 2024 01:00:43 -0700
+Subject: disable tests
+
+We would need to be building the whole library to enable these.
+
+Forwarded: not-needed
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4f22f67..eb783a8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -60,7 +60,7 @@ endif()
+ add_subdirectory(src)
+ 
+ ## Build tests
+-if(${LIBRARY_TYPE} STREQUAL SHARED)
++if(FALSE)
+   add_subdirectory(test)
+ endif()
+ 

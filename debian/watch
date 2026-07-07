@@ -1,0 +1,5 @@
+Version: 5
+
+Source: https://github.com/rocm/roctracer/tags
+Matching-Pattern: (?:.*?/)?rocm-v?(\d[\d.]*)\.tar\.gz
+Filenamemangle: s%(?:.*?)?v?(\d[\d.]*)\.tar\.gz%roctracer-$1.tar.gz%

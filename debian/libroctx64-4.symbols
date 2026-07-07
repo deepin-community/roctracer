@@ -1,0 +1,11 @@
+libroctx64.so.4 libroctx64-4 #MINVER#
+* Build-Depends-Package: libroctx-dev
+ ROCTX_4.1@ROCTX_4.1 5.7.1
+ roctxMarkA@ROCTX_4.1 5.7.1
+ roctxRangePop@ROCTX_4.1 5.7.1
+ roctxRangePushA@ROCTX_4.1 5.7.1
+ roctxRangeStartA@ROCTX_4.1 5.7.1
+ roctxRangeStop@ROCTX_4.1 5.7.1
+ roctxRegisterTracerCallback@ROCTX_4.1 5.7.1
+ roctx_version_major@ROCTX_4.1 5.7.1
+ roctx_version_minor@ROCTX_4.1 5.7.1
